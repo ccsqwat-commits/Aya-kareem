@@ -3,16 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e6d6b8">
+  <meta name="theme-color" content="#171210">
+  <meta name="color-scheme" content="light">
   <title>Karim &amp; Aya | Engagement Celebration</title>
+  <meta name="description" content="Karim and Aya invite you to celebrate their engagement. 30 January 2027, 8 PM, Marseilia Garden.">
   <meta property="og:title" content="Karim &amp; Aya | Engagement Celebration">
-  <meta property="og:description" content="30 January 2027 · 8 PM · Marseilia Hall">
+  <meta property="og:description" content="30 January 2027 &middot; 8 PM &middot; Marseilia Garden">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- Shared drawing definitions (not visible) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -22,55 +26,6 @@
         <stop offset="0.45" stop-color="#d9a73f"/>
         <stop offset="1" stop-color="#a97618"/>
       </linearGradient>
-      <linearGradient id="paperA" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f1eadd"/>
-        <stop offset="1" stop-color="#e2d8c6"/>
-      </linearGradient>
-      <linearGradient id="paperSideL" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#d8cdb9"/>
-        <stop offset="1" stop-color="#e6dcca"/>
-      </linearGradient>
-      <linearGradient id="paperSideR" x1="1" y1="0" x2="0" y2="0">
-        <stop offset="0" stop-color="#ddd2bf"/>
-        <stop offset="1" stop-color="#ebe2d1"/>
-      </linearGradient>
-      <linearGradient id="paperBottom" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#e9e0cf"/>
-        <stop offset="1" stop-color="#f3ecdf"/>
-      </linearGradient>
-      <linearGradient id="lining" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#cdbfa6"/>
-        <stop offset="1" stop-color="#e0d4bd"/>
-      </linearGradient>
-      <filter id="grain" x="0" y="0" width="100%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
-        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.18  0 0 0 0.55 0"/>
-      </filter>
-
-      <!-- Embossed flourish, drawn in envelope coordinates, centred on x = 0, top at y = 0 -->
-      <g id="orn-half">
-        <path d="M0 148 C0 130 2 118 0 100"/>
-        <path d="M0 100 C14 96 34 100 44 84 C54 66 40 48 26 54 C16 58 20 72 30 70"/>
-        <path d="M0 78 C30 76 60 84 84 66 C104 52 100 28 82 24 C68 20 60 32 68 40 C74 46 82 42 82 36"/>
-        <path d="M0 60 C-2 44 6 28 0 8"/>
-        <path d="M0 42 C14 40 26 30 30 14 C16 16 4 26 0 42 Z"/>
-        <path d="M72 30 C92 10 122 16 130 36 C136 50 124 60 112 54 C104 50 106 40 114 40"/>
-        <path d="M84 66 C100 78 120 76 128 62"/>
-        <path d="M38 22 C50 4 70 2 78 12"/>
-        <path d="M44 84 C58 96 74 96 84 90"/>
-      </g>
-      <g id="orn">
-        <use href="#orn-half"/>
-        <use href="#orn-half" transform="scale(-1 1)"/>
-      </g>
-      <g id="orn-small">
-        <path d="M0 40 C0 30 0 22 0 12"/>
-        <path d="M0 24 C10 24 20 20 26 10 C30 3 24 -2 18 2 C13 6 17 12 22 10"/>
-        <path d="M0 34 C14 34 30 36 42 26 C52 18 50 6 42 6 C36 6 34 14 40 16"/>
-        <path d="M0 12 C-1 6 3 2 0 -6"/>
-      </g>
-
-      <!-- Gold leaf sprig, base at (0,0), growing up -->
       <path id="leaf" d="M0 0 C8 -9 10 -24 0 -42 C-10 -24 -8 -9 0 0 Z"/>
       <g id="sprig">
         <path d="M0 62 C1 40 0 10 0 -54" fill="none" stroke="#b9801f" stroke-width="2.4" stroke-linecap="round"/>
@@ -106,104 +61,182 @@
   <!-- The invitation -->
   <div class="site" id="site">
 
-    <header class="hero">
-      <div class="hero-photo" aria-hidden="true"><div class="hero-zoom"></div></div>
-      <div class="hero-veil" aria-hidden="true"></div>
-      <div class="hero-text">
-        <p class="eyebrow">Together with their families</p>
-        <p class="names"><span>Karim</span><span class="amp">&amp;</span><span>Aya</span></p>
-        <div class="rule"></div>
-        <h1 class="hero-title">invite you to celebrate their engagement</h1>
-        <p class="hero-date">30 January 2027</p>
-        <p class="hero-time">8 PM &middot; Marseilia Hall</p>
+    <header class="hero" id="top">
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-photo"><div class="hero-zoom"></div></div>
       </div>
-      <a class="scroll-cue" href="#countdown" aria-label="Scroll down"><span></span></a>
+      <div class="hero-veil" aria-hidden="true"></div>
+
+      <div class="hero-top">
+        <p class="kicker rise" style="--d:.2s">Together with their families</p>
+      </div>
+
+      <div class="hero-text">
+        <h1 class="names" aria-label="Karim and Aya"><span class="ln" data-split="chars" aria-hidden="true">Karim</span><span class="ln l2" data-split="chars" aria-hidden="true"><em class="amp">&amp;</em>Aya</span></h1>
+        <p class="invite rise" style="--d:1.15s">invite you to celebrate<br>their engagement</p>
+        <div class="hero-strip glass rise" style="--d:1.4s">
+          <span>30 Jan 2027</span>
+          <i aria-hidden="true"></i>
+          <span>8 PM</span>
+          <i aria-hidden="true"></i>
+          <span>Marseilia Garden</span>
+        </div>
+      </div>
+
+      <a class="cue" href="#countdown" aria-label="Scroll to the countdown"><span></span></a>
     </header>
 
-    <section class="block" id="countdown">
-      <h2 class="block-title">Counting down</h2>
-      <div class="count" id="count" role="timer" aria-live="off">
-        <div class="cell"><b id="cDays">0</b><span>Days</span></div>
-        <div class="cell"><b id="cHours">0</b><span>Hours</span></div>
-        <div class="cell"><b id="cMins">0</b><span>Minutes</span></div>
-        <div class="cell"><b id="cSecs">0</b><span>Seconds</span></div>
+    <!-- Pinned moment: three beats while the page holds still -->
+    <section class="pin" id="moment" aria-label="Karim and Aya">
+      <div class="pin-stage">
+        <span class="pin-rule" id="pinRule" aria-hidden="true"></span>
+        <p class="pin-item pin-a" id="pinA">Together with their families</p>
+        <p class="pin-item pin-b" id="pinB" data-split="chars" aria-label="Karim and Aya">Karim <span class="amp">&amp;</span> Aya</p>
+        <p class="pin-item pin-c" id="pinC"><span data-split="words">30 January 2027</span><small>8 PM &middot; Marseilia Garden</small></p>
       </div>
-      <p class="count-done" id="countDone" hidden>The day is here. We look forward to seeing you.</p>
     </section>
 
-    <section class="block" id="venue">
-      <h2 class="block-title">The venue</h2>
-      <div class="card">
-        <p class="card-label">Hall</p>
-        <p class="card-main">Marseilia Hall</p>
-        <div class="card-split">
-          <div>
-            <p class="card-label">Date</p>
-            <p class="card-sub">30 January 2027</p>
-          </div>
-          <div>
-            <p class="card-label">Time</p>
-            <p class="card-sub">8 PM</p>
-          </div>
+    <!-- 01 · Countdown -->
+    <section class="sec sec--dark" id="countdown">
+      <div class="wrap">
+        <p class="chap" data-reveal="line"><span>01</span>The countdown</p>
+        <h2 class="h2" data-split="words" data-fill>The days are<br> <em>counting down</em></h2>
+        <div class="count" id="count" role="timer" aria-live="off">
+          <div class="cell" data-reveal="rise" style="--d:0.08s"><b id="cDays">0</b><span>Days</span></div>
+          <div class="cell" data-reveal="rise" style="--d:0.19s"><b id="cHours">0</b><span>Hours</span></div>
+          <div class="cell" data-reveal="rise" style="--d:0.30s"><b id="cMins">0</b><span>Minutes</span></div>
+          <div class="cell" data-reveal="rise" style="--d:0.41s"><b id="cSecs">0</b><span>Seconds</span></div>
         </div>
-        <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+        <p class="count-done" id="countDone" hidden>The day is here. We look forward to seeing you.</p>
+        <p class="count-note" data-reveal style="--d:.7s">30 January 2027 &middot; 8 PM &middot; Marseilia Garden</p>
+      </div>
+    </section>
+
+    <!-- 02 · The evening -->
+    <section class="sec" id="evening">
+      <div class="wrap">
+        <p class="chap" data-reveal="line"><span>02</span>The evening</p>
+        <h2 class="h2" data-split="words" data-fill>The evening<br> <em>begins at eight</em></h2>
+        <div class="tlwrap" data-reveal="none">
+          <span class="tl-line" id="tlLine" aria-hidden="true"></span>
+          <ol class="tl" id="timeline">
+            <li class="tl-item">
+              <time class="tl-time" data-reveal style="--d:.2s">8:00 PM</time>
+              <span class="tl-mark" aria-hidden="true"></span>
+              <span class="tl-body" data-reveal style="--d:.5s">
+                <b>The celebration begins</b>
+                <em>Marseilia Garden</em>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · The venue -->
+    <section class="sec sec--dark" id="venue">
+      <div class="wrap">
+        <p class="chap" data-reveal="line"><span>03</span>The venue</p>
+        <h2 class="h2" data-split="words" data-fill>Marseilia<br> <em>Garden</em></h2>
+
+        <div class="glass vcard" data-reveal="scale">
+          <div class="vrow" data-reveal style="--d:.35s"><span>Date</span><b>30 January 2027</b></div>
+          <div class="vrow" data-reveal style="--d:.5s"><span>Time</span><b>8 PM</b></div>
+        </div>
+
+        <a class="btn btn--gold" id="mapBtn" href="#" target="_blank" rel="noopener" data-reveal style="--d:.2s">
+          <span>Open in Google Maps</span>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <p class="note" id="mapNote" hidden>The map link has not been added yet.</p>
       </div>
     </section>
 
-    <section class="block" id="rsvp">
-      <h2 class="block-title">RSVP</h2>
-      <p class="block-lead">Your reply helps us prepare. We would love to know if you can join us.</p>
+    <!-- 04 · RSVP -->
+    <section class="sec" id="rsvp">
+      <div class="wrap">
+        <p class="chap" data-reveal="line"><span>04</span>RSVP</p>
+        <h2 class="h2" data-split="words" data-fill>Will you<br> <em>join us?</em></h2>
+        <p class="lede" data-reveal style="--d:.15s">Your reply helps us prepare the evening. Let us know if you can be there.</p>
 
-      <form class="card form" id="rsvpForm" novalidate>
-        <label class="field">
-          <span>Your name</span>
-          <input type="text" id="fName" name="name" autocomplete="name" required placeholder="Full name">
-        </label>
+        <form class="form" id="rsvpForm" novalidate>
+          <label class="field" data-reveal style="--d:.05s">
+            <span class="flabel">Your name</span>
+            <input type="text" id="fName" name="name" autocomplete="name" required placeholder="Full name">
+          </label>
 
-        <fieldset class="field choice">
-          <legend>Will you attend?</legend>
-          <label class="pill"><input type="radio" name="attend" value="yes" checked><span>Joyfully accept</span></label>
-          <label class="pill"><input type="radio" name="attend" value="no"><span>Regretfully decline</span></label>
-        </fieldset>
+          <fieldset class="field field--radios" data-reveal style="--d:.14s">
+            <legend class="flabel">Will you attend?</legend>
+            <div class="choice">
+              <label class="opt">
+                <input type="radio" name="attend" value="yes" checked>
+                <span class="opt-box"><i aria-hidden="true"></i>Joyfully accept</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="attend" value="no">
+                <span class="opt-box"><i aria-hidden="true"></i>Regretfully decline</span>
+              </label>
+            </div>
+          </fieldset>
 
-        <label class="field" id="guestsField">
-          <span>Number of guests, including you</span>
-          <select id="fGuests" name="guests">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-          </select>
-        </label>
+          <label class="field" id="guestsField" data-reveal style="--d:.22s">
+            <span class="flabel">Number of guests, including you</span>
+            <div class="selwrap">
+              <select id="fGuests" name="guests">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </label>
 
-        <label class="field">
-          <span>A note for Karim &amp; Aya (optional)</span>
-          <textarea id="fNote" name="note" rows="3" placeholder="Your message"></textarea>
-        </label>
+          <label class="field" data-reveal style="--d:.3s">
+            <span class="flabel">A note for Karim &amp; Aya <em class="opt-tag">optional</em></span>
+            <textarea id="fNote" name="note" rows="2" placeholder="Your message"></textarea>
+          </label>
 
-        <p class="error" id="formError" hidden></p>
-        <button class="btn btn-solid" type="submit">Send reply on WhatsApp</button>
-        <p class="fine">WhatsApp will open with your reply ready. Press send and it reaches us.</p>
-      </form>
+          <p class="error" id="formError" hidden></p>
+
+          <button class="send send--a" id="sendBtn" type="submit" data-reveal style="--d:.38s">
+            <span class="send-label">Send reply on WhatsApp</span>
+            <svg class="send-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="fine" data-reveal style="--d:.46s">WhatsApp opens with your reply ready. Press send and it reaches us.</p>
+        </form>
+      </div>
     </section>
 
     <footer class="foot">
-      <p>Karim <span class="amp">&amp;</span> Aya</p>
-      <p class="foot-sub">30 January 2027</p>
+      <svg class="foot-leaf" viewBox="-50 -70 100 140" aria-hidden="true"><use href="#sprig"/></svg>
+      <p class="foot-names">Karim <em>&amp;</em> Aya</p>
+      <p class="foot-date">30 January 2027 &middot; Marseilia Garden</p>
+      <p class="foot-big" id="footBig" aria-hidden="true">Karim &amp; Aya</p>
     </footer>
+
+    <a class="sticky-cta" id="stickyCta" href="#rsvp">
+      <span class="sticky-in">
+        <span class="sticky-label">RSVP</span>
+        <span class="send-chip send-chip--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v13M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </span>
+    </a>
   </div>
 
   <!-- Thank-you page -->
   <main class="thanks" id="thanks" hidden>
     <div class="thanks-inner">
       <svg class="thanks-leaf" viewBox="-50 -70 100 140" aria-hidden="true"><use href="#sprig"/></svg>
+      <p class="thanks-kicker">Karim &amp; Aya</p>
       <h2 id="thanksTitle">Thank you</h2>
-      <p id="thanksText"></p>
-      <a class="btn" id="thanksWa" href="#" target="_blank" rel="noopener" hidden>If WhatsApp did not open, tap here</a>
-      <p class="thanks-sign">Karim <span class="amp">&amp;</span> Aya</p>
+      <p id="thanksText" class="thanks-text"></p>
+      <a class="btn btn--gold" id="thanksWa" href="#" target="_blank" rel="noopener" hidden>
+        <span>Open WhatsApp again</span>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="thanks-sign">30 January 2027 &middot; 8 PM</p>
     </div>
   </main>
 
